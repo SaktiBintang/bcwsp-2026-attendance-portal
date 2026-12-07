@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFFICIAL ATTENDANCE PORTAL BCWSP 2026</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Signature Pad JS -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding-top: 25px;
+        padding-bottom: 50px;
+        min-height: 100vh;
+        position: relative;
+        background-color: #0b2545;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      /* Background Gambar Utama */
+      .bg-image-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3;
+        background-image: url('https://lh3.googleusercontent.com/d/1S1hCDZEakrvWPj35nYcNHiOGjMvU6yB1');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: saturate(1.1) contrast(1.05);
+      }
+
+      /* Ornamen Gradient Luar Form */
+      .bg-shape {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(80px);
+        z-index: -2;
+        pointer-events: none;
+      }
+      .shape-1 {
+        width: 480px;
+        height: 480px;
+        top: -80px;
+        left: -100px;
+        background: radial-gradient(circle, rgba(14, 116, 144, 0.5) 0%, rgba(3, 105, 161, 0.3) 60%, transparent 100%);
+      }
+      .shape-2 {
+        width: 520px;
+        height: 520px;
+        bottom: -100px;
+        right: -100px;
+        background: radial-gradient(circle, rgba(2, 132, 199, 0.45) 0%, rgba(56, 189, 248, 0.25) 65%, transparent 100%);
+      }
+      .shape-3 {
+        width: 320px;
+        height: 320px;
+        top: 35%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+      }
+
+      /* Overlay Gradasi Latar */
+      .bg-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(238, 246, 255, 0.55) 0%, rgba(219, 234, 254, 0.7) 100%);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        z-index: -1;
+      }
+
+      /* Card Container Form */
+      .form-container {
+        max-width: 590px;
+        margin: auto;
+        background: linear-gradient(180deg, #ffffff 0%, #f7faff 35%, #ebf4fd 100%);
+        padding: 32px 28px;
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(11, 37, 69, 0.25), 0 4px 12px rgba(0, 0, 0, 0.06);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Pola Dekorasi Halus di Dalam Card */
+      .card-decor-pattern {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 250px;
+        height: 250px;
+        background-image: radial-gradient(#0284c7 1.2px, transparent 1.2px);
+        background-size: 16px 16px;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 0;
+        border-radius: 0 24px 0 100%;
+      }
+
+      .card-decor-circle {
+        position: absolute;
+        bottom: 260px;
+        left: -40px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        border: 2px dashed rgba(2, 132, 199, 0.15);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .card-decor-ring {
+        position: absolute;
+        top: 220px;
+        right: -30px;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .form-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 7px;
+        background: linear-gradient(90deg, #0d3b66 0%, #0284c7 40%, #06b6d4 75%, #38bdf8 100%);
+        z-index: 2;
+      }
+
+      .conference-banner-header {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 16px 14px;
+        margin-bottom: 20px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(224, 242, 254, 0.88) 0%, rgba(240, 249, 255, 0.96) 60%, rgba(219, 234, 254, 0.85) 100%);
+        border: 1px solid rgba(186, 230, 253, 0.95);
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+      }
+      .banner-logo {
+        max-width: 105px;
+        height: auto;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+      .banner-divider {
+        width: 2px;
+        height: 72px;
+        background: linear-gradient(180deg, #0d3b66 0%, #0284c7 100%);
+        opacity: 0.85;
+        flex-shrink: 0;
+      }
+      .banner-text-content {
+        text-align: left;
+      }
+      .banner-title-bcwsp {
+        font-size: 2.25rem;
+        font-weight: 900;
+        background: linear-gradient(90deg, #0d3b66 0%, #0369a1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 0.95;
+        letter-spacing: 0.5px;
+      }
+      .banner-title-conference {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #0d3b66;
+        letter-spacing: 1px;
+        margin-top: 5px;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+      }
+      .banner-title-theme {
+        font-size: 0.76rem;
+        font-style: italic;
+        color: #334155;
+        line-height: 1.25;
+      }
+
+      .header-title-main {
+        font-size: 1.45rem;
+        font-weight: 900;
+        color: #0d3b66;
+        line-height: 1.25;
+        margin-bottom: 6px;
+        position: relative;
+        z-index: 1;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .header-title-sub {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0369a1;
+        margin-bottom: 4px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .header-title-meta {
+        font-size: 0.90rem;
+        color: #475569;
+        font-weight: 600;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .progress-stepper {
+        position: relative;
+        z-index: 1;
+        max-width: 340px;
+        margin: 0 auto 20px auto;
+      }
+      .progress-track {
+        height: 6px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        width: 50%;
+        background: linear-gradient(90deg, #0284c7 0%, #06b6d4 100%);
+        border-radius: 10px;
+        transition: width 0.35s ease;
+      }
+      .step-indicator {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #0369a1;
+      }
+
+      .input-group-custom {
+        position: relative;
+      }
+      .input-icon-prefix {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #0284c7;
+        font-size: 1.1rem;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .form-control-with-icon, .form-select-with-icon {
+        padding-left: 42px !important;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        background-color: #ffffff;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        transition: all 0.2s ease;
+      }
+      .form-control-with-icon:focus, .form-select-with-icon:focus {
+        border-color: #0284c7;
+        box-shadow: 0 0 0 0.25rem rgba(2, 132, 199, 0.18);
+        background-color: #ffffff;
+      }
+
+      .field-note-warning {
+        font-size: 0.77rem;
+        color: #b91c1c;
+        margin-top: 5px;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+      .field-note-warning span {
+        font-style: italic;
+        color: #0369a1;
+      }
+
+      .attendance-radio-group {
+        display: flex;
+        gap: 12px;
+      }
+      .attendance-radio-card {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 10px 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .attendance-radio-card:hover {
+        border-color: #0284c7;
+        background-color: #f0f9ff;
+      }
+
+      .signature-container {
+        border: 2px dashed #94a3b8;
+        border-radius: 14px;
+        background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+        position: relative;
+        text-align: center;
+        transition: all 0.25s ease;
+      }
+      .signature-container:hover {
+        border-color: #0284c7;
+        box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12);
+      }
+      canvas {
+        width: 100%;
+        height: 200px;
+        touch-action: none;
+      }
+
+      .info-section {
+        position: relative;
+        z-index: 1;
+        border-top: 1px dashed #94a3b8;
+        padding-top: 25px;
+        margin-top: 30px;
+        text-align: left;
+      }
+
+      .info-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .info-header-icon {
+        font-size: 2.2rem;
+        color: #0d3b66;
+        line-height: 1;
+      }
+      .info-header-title {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: #0d3b66;
+        margin-bottom: 2px;
+      }
+      .info-header-sub {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #0369a1;
+      }
+      .info-header-italic {
+        font-style: italic;
+        font-size: 0.83rem;
+        color: #64748b;
+      }
+
+      .info-card-box {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(240, 248, 255, 0.9) 100%);
+        border: 1px solid rgba(199, 222, 246, 0.85);
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 14px rgba(13, 59, 102, 0.05);
+      }
+
+      .info-list-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 12px;
+        color: #1e293b;
+        font-size: 0.90rem;
+        font-weight: 500;
+      }
+      .info-list-item:last-child {
+        margin-bottom: 0;
+      }
+      .info-list-item i {
+        font-size: 1.2rem;
+        color: #0284c7;
+        margin-top: 1px;
+      }
+      .info-item-en {
+        display: block;
+        font-size: 0.79rem;
+        color: #64748b;
+        font-style: italic;
+      }
+
+      .notes-card {
+        background: linear-gradient(135deg, rgba(209, 250, 229, 0.92) 0%, rgba(236, 253, 245, 0.8) 100%);
+        border-radius: 14px;
+        padding: 18px 20px;
+        border: 1px solid rgba(167, 243, 208, 0.9);
+        border-left: 5px solid #059669;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.06);
+      }
+      .notes-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 1.02rem;
+        color: #065f46;
+        margin-bottom: 10px;
+      }
+      .notes-list {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 0.87rem;
+        color: #0f3d3e;
+      }
+      .notes-list li {
+        margin-bottom: 8px;
+        line-height: 1.35;
+      }
+      .note-en {
+        display: block;
+        font-style: italic;
+        color: #1e3a8a;
+        font-size: 0.80rem;
+        margin-top: 1px;
+      }
+
+      #formSlide2, #thankYouPage {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Wadah Background Gambar -->
+    <div class="bg-image-container"></div>
+
+    <!-- Elemen Gradient Melayang -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+      <div class="form-container text-center">
+        
+        <div class="card-decor-pattern"></div>
+        <div class="card-decor-circle"></div>
+        <div class="card-decor-ring"></div>
+
+        <!-- Header Banner -->
+        <div class="conference-banner-header">
+          <img src="https://lh3.googleusercontent.com/d/1RF09tw4dJ-DXoI-OZkrKNBCF4Z__iKhh" alt="Logo Universitas Mercu Buana" class="banner-logo">
+          <div class="banner-divider"></div>
+          <div class="banner-text-content">
+            <div class="banner-title-bcwsp">BCWSP</div>
+            <div class="banner-title-conference">INTERNATIONAL CONFERENCE</div>
+            <div class="banner-title-theme">Bridging Knowledge for a Sustainable and Prosperous Future</div>
+          </div>
+        </div>
+
+        <div id="formPage">
+          
+          <div class="text-center mb-3">
+            <div class="header-title-main">OFFICIAL ATTENDANCE PORTAL BCWSP 2026</div>
+            <div class="header-title-sub">BCWSP – International Conference</div>
+            <div class="header-title-meta">Universitas Mercu Buana &nbsp;|&nbsp; 4 – 5 November 2026</div>
+            
+            <div class="progress-stepper">
+              <div class="progress-track">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+              </div>
+              <div class="step-indicator" id="stepIndicator">Langkah 1 dari 2: Data Diri Peserta</div>
+            </div>
+          </div>
+          
+          <form id="attendanceForm" class="text-start position-relative" style="z-index: 1;">
+            
+            <!-- SLIDE 1: DATA DIRI PESERTA -->
+            <div id="formSlide1">
+              
+              <!-- 1. Full Name -->
+              <div class="mb-3">
+                <label for="name" class="form-label fw-semibold mb-1">Full Name / Nama Lengkap <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="bi bi-person-fill input-icon-prefix"></i>
+                  <input type="text" class="form-control form-control-with-icon" id="name" name="name" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="field-note-warning">
+                  <i class="bi bi-exclamation-circle-fill me-1"></i>Mohon mengisi data dengan benar, digunakan untuk sertifikat. <span>(Please ensure all data is entered correctly, used for certificate issuance.)</span>
+                </div>
+              </div>
+
+              <!-- 2. Institution -->
+              <div class="mb-3">
+                <label for="institution" class="form-label fw-semibold mb-1">Institution / Affiliation / Asal Institusi <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="bi bi-building-fill input-icon-prefix"></i>
+                  <input type="text" class="form-control form-control-with-icon" id="institution" name="institution" placeholder="Nama instansi atau universitas" required>
+                </div>
+              </div>
+
+              <!-- 3. Country -->
+              <div class="mb-3">
+                <label for="country" class="form-label fw-semibold mb-1">Country / Negara Asal <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="bi bi-globe-americas input-icon-prefix"></i>
+                  <select class="form-select form-select-with-icon" id="country" name="country" required>
+                    <option value="" disabled selected>-- Select Country / Pilih Negara --</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Malaysia">Malaysia</option>
+                    <option value="China">China</option>
+                    <option value="Australia">Australia</option>
+                    <option value="German">German</option>
+                    <option value="Kanada">Kanada</option>
+                    <option value="India">India</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="Other/Lainnya">Other/Lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 4. Email Address -->
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold mb-1">Email Address / Alamat Email <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="bi bi-envelope-fill input-icon-prefix"></i>
+                  <input type="email" class="form-control form-control-with-icon" id="email" name="email" placeholder="contoh@email.com" required>
+                </div>
+                <div class="field-note-warning">
+                  <i class="bi bi-exclamation-circle-fill me-1"></i>Mohon mengisi data dengan benar, sertifikat dikirimkan via email. <span>(Please ensure all data is entered correctly, certificates will be sent via email.)</span>
+                </div>
+              </div>
+
+              <!-- 5. Phone / WhatsApp -->
+              <div class="mb-3">
+                <label for="phone" class="form-label fw-semibold mb-1">Phone / WhatsApp Number <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="bi bi-whatsapp input-icon-prefix text-success"></i>
+                  <input type="tel" class="form-control form-control-with-icon" id="phone" name="phone" placeholder="08123456789" required>
+                </div>
+              </div>
+
+              <!-- 6. Participant Category -->
+              <div class="mb-4">
+                <label for="status" class="form-label fw-semibold mb-1">Participant Category / Kategori Peserta <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="bi bi-award-fill input-icon-prefix"></i>
+                  <select class="form-select form-select-with-icon" id="status" name="status" required>
+                    <option value="" disabled selected>-- Select Category / Pilih Kategori --</option>
+                    <option value="Presenter / Pemakalah">Presenter / Pemakalah</option>
+                    <option value="Keynote Speaker / Pembicara Utama">Keynote Speaker / Pembicara Utama</option>
+                    <option value="Moderator">Moderator</option>
+                    <option value="Participant / Peserta">Participant / Peserta</option>
+                    <option value="Organizing Committee / Panitia">Organizing Committee / Panitia</option>
+                    <option value="Invited Guest / Tamu Undangan">Invited Guest / Tamu Undangan</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary w-100 py-2 fw-bold" id="nextBtn" style="background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%); border: none; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);">
+                Berikutnya / Next <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+
+            <!-- SLIDE 2: DETAIL KEHADIRAN & TANDA TANGAN -->
+            <div id="formSlide2">
+              
+              <!-- Attendance Mode -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold d-block">Attendance Mode / Moda Kehadiran <span class="text-danger">*</span></label>
+                <div class="attendance-radio-group">
+                  <label class="attendance-radio-card" for="offline">
+                    <input class="form-check-input mt-0" type="radio" name="attendanceMode" id="offline" value="Offline" required>
+                    <span class="fw-semibold"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Offline</span>
+                  </label>
+                  <label class="attendance-radio-card" for="online">
+                    <input class="form-check-input mt-0" type="radio" name="attendanceMode" id="online" value="Online" required>
+                    <span class="fw-semibold"><i class="bi bi-camera-video-fill text-primary me-1"></i> Online</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Conference Day -->
+              <div class="mb-3">
+                <label for="conferenceDay" class="form-label fw-semibold">Conference Day / Hari Konferensi <span class="text-danger">*</span></label>
+                <div class="input-group-custom">
+                  <i class="bi bi-calendar-check-fill input-icon-prefix"></i>
+                  <input type="date" class="form-control form-control-with-icon" id="conferenceDay" name="conferenceDay" required>
+                </div>
+              </div>
+
+              <!-- Digital Signature -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Digital Signature / Tanda Tangan Digital <span class="text-danger">*</span></label>
+                <div class="signature-container mb-2">
+                  <canvas id="signature-pad"></canvas>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="clearBtn"><i class="bi bi-arrow-counterclockwise me-1"></i> Clear Signature / Hapus</button>
+              </div>
+
+              <input type="hidden" id="signature" name="signature">
+
+              <!-- Tombol Navigasi -->
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary w-50 py-2 fw-semibold" id="prevBtn">
+                  <i class="bi bi-arrow-left me-1"></i> Kembali / Back
+                </button>
+                <button type="submit" class="btn btn-primary w-50 py-2 fw-bold" id="submitBtn" style="background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%); border: none; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);">
+                  Kirim Kehadiran
+                </button>
+              </div>
+            </div>
+
+          </form>
+
+          <!-- Section Informasi Acara (Dwi-Bahasa) -->
+          <div class="info-section">
+            <div class="info-header">
+              <div class="info-header-icon"><i class="bi bi-calendar-event"></i></div>
+              <div>
+                <div class="info-header-title">Informasi Acara / Event Information</div>
+                <div class="info-header-sub">BCWSP – International Conference</div>
+                <div class="info-header-italic">Bridging Knowledge for a Sustainable and Prosperous Future</div>
+              </div>
+            </div>
+
+            <div class="info-card-box">
+              <div class="info-list-item">
+                <div><i class="bi bi-calendar3"></i></div>
+                <div>
+                  <strong>4 – 5 November 2026</strong>
+                  <span class="info-item-en">November 4th – 5th, 2026</span>
+                </div>
+              </div>
+
+              <div class="info-list-item">
+                <div><i class="bi bi-geo-alt-fill"></i></div>
+                <div>
+                  <strong>Harun Zain Auditorium, Universitas Mercu Buana</strong>
+                  <span class="info-item-en">Jakarta, Indonesia</span>
+                </div>
+              </div>
+
+              <div class="info-list-item">
+                <div><i class="bi bi-people-fill"></i></div>
+                <div>
+                  <strong>Hybrid (On-site & Online)</strong>
+                  <span class="info-item-en">Hadir langsung & Daring</span>
+                </div>
+              </div>
+
+              <div class="info-list-item">
+                <div><i class="bi bi-globe"></i></div>
+                <div>
+                  <a href="https://bcwsp.mercubuana.ac.id" target="_blank" class="text-decoration-none fw-bold" style="color: #0284c7;">https://bcwsp.mercubuana.ac.id</a>
+                  <span class="info-item-en">Official Conference Website</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Catatan / Notes 2 Bahasa -->
+            <div class="notes-card">
+              <div class="notes-title">
+                <i class="bi bi-info-circle-fill"></i> Catatan / Notes:
+              </div>
+              <ol class="notes-list">
+                <li>
+                  Mohon mengisi data dengan benar.
+                  <span class="note-en">(Please ensure all data is filled out correctly.)</span>
+                </li>
+                <li>
+                  Pilih kategori dan metode kehadiran sesuai dengan partisipasi Anda.
+                  <span class="note-en">(Select the category and attendance method according to your participation.)</span>
+                </li>
+                <li>
+                  Tanda tangan sebagai bukti kehadiran.
+                  <span class="note-en">(Please provide your signature as proof of attendance.)</span>
+                </li>
+                <li>
+                  Formulir ini digunakan untuk keperluan sertifikat peserta dan dokumentasi.
+                  <span class="note-en">(This form is used for participant certificate issuing and documentation purposes.)</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div id="statusMessage" class="mt-3 text-center fw-bold text-danger"></div>
+        </div>
+
+        <!-- Halaman Terima Kasih -->
+        <div id="thankYouPage" class="text-center py-4">
+          <div class="mb-3">
+            <svg width="70" height="70" fill="#198754" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l5.002-5.998a.75.75 0 0 0-.012-1.05z"/>
+            </svg>
+          </div>
+          <h4 class="fw-bold text-success mb-2">Terima Kasih! / Thank You!</h4>
+          <p class="text-muted mb-4">Kehadiran Anda telah berhasil dicatat ke dalam sistem.<br><span style="font-size: 0.9rem; font-style: italic;">(Your attendance has been successfully recorded in the system.)</span></p>
+          <button type="button" class="btn btn-outline-primary" id="resetBtn">Isi Kehadiran Lagi / Submit Another Response</button>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('signature-pad');
+      const signaturePad = new SignaturePad(canvas, {
+        backgroundColor: 'rgba(255, 255, 255, 0)',
+        penColor: 'rgb(0, 0, 0)'
+      });
+
+      function resizeCanvas() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        signaturePad.clear();
+      }
+      window.addEventListener("resize", resizeCanvas);
+
+      document.getElementById('clearBtn').addEventListener('click', function() {
+        signaturePad.clear();
+      });
+
+      const formSlide1 = document.getElementById('formSlide1');
+      const formSlide2 = document.getElementById('formSlide2');
+      const stepIndicator = document.getElementById('stepIndicator');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const nextBtn = document.getElementById('nextBtn');
+      const prevBtn = document.getElementById('prevBtn');
+
+      nextBtn.addEventListener('click', function() {
+        const name = document.getElementById('name');
+        const institution = document.getElementById('institution');
+        const country = document.getElementById('country');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const status = document.getElementById('status');
+
+        if (!name.checkValidity()) {
+          name.reportValidity();
+          return;
+        }
+        if (!institution.checkValidity()) {
+          institution.reportValidity();
+          return;
+        }
+        if (!country.checkValidity()) {
+          country.reportValidity();
+          return;
+        }
+        if (!email.checkValidity()) {
+          email.reportValidity();
+          return;
+        }
+        if (!phone.checkValidity()) {
+          phone.reportValidity();
+          return;
+        }
+        if (!status.checkValidity()) {
+          status.reportValidity();
+          return;
+        }
+
+        formSlide1.style.display = 'none';
+        formSlide2.style.display = 'block';
+        stepIndicator.innerText = 'Langkah 2 dari 2: Moda & Bukti Kehadiran';
+        progressBarFill.style.width = '100%';
+        
+        setTimeout(resizeCanvas, 50);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      prevBtn.addEventListener('click', function() {
+        formSlide2.style.display = 'none';
+        formSlide1.style.display = 'block';
+        stepIndicator.innerText = 'Langkah 1 dari 2: Data Diri Peserta';
+        progressBarFill.style.width = '50%';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const form = document.getElementById('attendanceForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const statusMessage = document.getElementById('statusMessage');
+      const formPage = document.getElementById('formPage');
+      const thankYouPage = document.getElementById('thankYouPage');
+      const resetBtn = document.getElementById('resetBtn');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (signaturePad.isEmpty()) {
+          alert("Harap masukkan tanda tangan terlebih dahulu! / Please provide your signature first!");
+          return;
+        }
+
+        const signatureData = signaturePad.toDataURL('image/png');
+        document.getElementById('signature').value = signatureData;
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Mengirim / Submitting...";
+        statusMessage.innerText = "";
+
+        google.script.run
+          .withSuccessHandler(function(response) {
+            formPage.style.display = 'none';
+            thankYouPage.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Kirim Kehadiran";
+          })
+          .withFailureHandler(function(error) {
+            statusMessage.innerText = "Gagal mengirim data. Silakan coba lagi. / Failed to submit. Please try again.";
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Kirim Kehadiran";
+          })
+          .submitForm(this);
+      });
+
+      resetBtn.addEventListener('click', function() {
+        form.reset();
+        signaturePad.clear();
+        formSlide2.style.display = 'none';
+        formSlide1.style.display = 'block';
+        stepIndicator.innerText = 'Langkah 1 dari 2: Data Diri Peserta';
+        progressBarFill.style.width = '50%';
+        thankYouPage.style.display = 'none';
+        formPage.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
